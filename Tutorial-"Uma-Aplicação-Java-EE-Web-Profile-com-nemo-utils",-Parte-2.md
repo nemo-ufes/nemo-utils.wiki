@@ -1,3 +1,0 @@
-# Criação e Configuração do Projeto no Eclipse
-
-Texto...
