@@ -1,6 +1,6 @@
 Welcome to the tutorial "a Java EE Web Profile application with [nemo-utils](https://github.com/nemo-ufes/nemo-utils)". In this tutorial, we start from scratch and give step-by-step instructions on how to use many of the features present in  [nemo-utils](https://github.com/nemo-ufes/nemo-utils).
 
-The running example for this tutorial is _autotrab_, a system which helps professors manage assignments students need to deliver.
+The running example for this tutorial is _AutoTrab_, a system which helps professors manage assignments students need to deliver.
 
 
 
@@ -62,7 +62,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	</module>
 	```
 	
-4. Now open the file `$JBOSS_HOME/standalone/configuration/standalone.xml` and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:2.0">`. Inside this tag, locate `<datasources>` and then `<drivers>`. You should find the H2 Database driver configuration there. Next to it, add the configuration for MySQL Connector/J, as following:
+4. Now open the file `$WILDFLY_HOME/standalone/configuration/standalone.xml` and look for the tag `<subsystem xmlns="urn:jboss:domain:datasources:2.0">`. Inside this tag, locate `<datasources>` and then `<drivers>`. You should find the H2 Database driver configuration there. Next to it, add the configuration for MySQL Connector/J, as following:
 
 	```xml
 	<driver name="mysql" module="com.mysql">
@@ -70,7 +70,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	</driver>
 	```
 
-You should now be ready to develop a Java EE project in Eclipse, deploying it in WildFly and configuring it to use MySQL database for persistence. The above steps need to be done just once for all projects which will use these tools. In the next step we start _autotrab_ with some project-specific configurations.
+You should now be ready to develop a Java EE project in Eclipse, deploying it in WildFly and configuring it to use MySQL database for persistence. The above steps need to be done just once for all projects which will use these tools. In the next step we start _AutoTrab_ with some project-specific configurations.
 
 
 
