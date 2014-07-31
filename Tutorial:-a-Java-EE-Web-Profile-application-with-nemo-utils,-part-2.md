@@ -43,6 +43,19 @@ To create a JTA datasource for _AutoTrab_ in WildFly, open the file `$WILDFLY_HO
 </datasource>
 ```
 
+It's a good idea, at this point, to test if the MySQL driver and the data source were properly configured in WildFly. To do this, start the server from within Eclipse's _Servers_ view and verify that the console outputs no errors or exceptions. Instead, you should see messages similar to these (`...` indicates other messages in between):
+
+```
+INFO  [org.jboss.modules] (main) JBoss Modules version 1.3.3.Final
+...
+INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-5) JBAS010417: Started Driver service with driver-name = mysql
+...
+INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-6) JBAS010400: Bound data source [java:jboss/datasources/AutoTrab]
+...
+INFO  [org.jboss.as] (Controller Boot Thread) JBAS015874: WildFly 8.1.0.Final "Kenny" started in 5629ms - Started 190 of 239 services (81 services are lazy, passive or on-demand)
+
+```
+
 
 ## Project creation and nemo-utils set-up in Eclipse
 
@@ -62,7 +75,7 @@ Since [nemo-utils](https://github.com/nemo-ufes/nemo-utils) is published in a Ma
 2. Fill in `br.ufes.inf.nemo` in the _Group Id_ field and `autotrab` in the _Artifact Id_ field, then click _Finish_.
 
 
-If your Maven installation and your Eclipse installation all agree on the Java version to use, everything should be error-free at this point. If you use Java 8 or if Maven thinks for some reason your project should use Java 1.4 or 5, then you might have to fix things. Under Eclipse's preferences, visit _Java > Installed JREs_ and make sure there is a Java 7 JRE installed. Then at _Java > Installed JREs > Execution Environments_ make sure _JavaSE-1.7_ points to the _Java 7 JRE_. Finally, if you open the `pom.xml` file that Maven created in your project and switch to the source code view at the _pom.xml_ tab, you should have the value `1.7` for both `<source>` and `<target>` under the `<configuration>` for the `maven-compiler-plugin` artifact. Oh, by the way, you should study Maven once you have the time. :)
+If your Maven installation and your Eclipse installation all agree on the Java version to use, everything should be error-free at this point. If you use Java 8 or if Maven thinks for some reason your project should use Java 1.4 or 5, then you might have to fix things. Under Eclipse's preferences, visit _Java > Installed JREs_ and make sure there is a Java 7 (or 8) JRE installed. Then at _Java > Installed JREs > Execution Environments_ make sure _JavaSE-1.7_ (or _1.8_) points to the Java 7 (or 8) JRE. Finally, if you open the `pom.xml` file that Maven created in your project and switch to the source code view at the _pom.xml_ tab, you should have the value `1.7` (or `1.8`) for both `<source>` and `<target>` under the `<configuration>` for the `maven-compiler-plugin` artifact. Oh, by the way, you should study [Maven](http://maven.apache.org) once you have the time. :)
 
 
 Now we set up [nemo-utils](https://github.com/nemo-ufes/nemo-utils) as a dependency:
@@ -89,7 +102,9 @@ Now we set up [nemo-utils](https://github.com/nemo-ufes/nemo-utils) as a depende
 
 3. At _Group Id_, fill in `br.ufes.inf.nemo`, at _Artifact Id_, fill in `nemo-utils-jee-wp`, at the _Version_ field, fill in `1.0`, then click OK;
 
-4. Finally, right-click your project, and select _Maven > Update Project..._, clicking _OK_ at the window that shows up.
+4. Save the `pom.xml` file;
+
+5. Finally, right-click your project, and select _Maven > Update Project..._, clicking _OK_ at the window that shows up.
 
 At this point, your project should be error-free, and if you open _Java Resources > Libraries > Maven Dependencies_ you should see two JARs: `nemo-utils-jee-wp-1.0.jar` and `primefaces-4.0.jar`.
 
@@ -109,4 +124,6 @@ To make sure everything is in order before we actually start developing the appl
 
 5. Open the _Servers_ view, right-click the WildFly server and choose _Add and Remove..._. Move the _AutoTrab_ project from the _Available_ list to the _Configured_ list and click _Finish_;
 
-6. Start the WildFly server and open http://localhost:8080/AutoTrab/ -- your `index.html` page should be shown.
+6. Start the WildFly server and open [http://localhost:8080/AutoTrab/](http://localhost:8080/AutoTrab/) -- your `index.html` page should be shown.
+
+Next: [[implement a basic CRUD feature|Tutorial: a Java EE Web Profile application with nemo utils, part 3]]
