@@ -63,7 +63,7 @@ We are finally ready to move to Eclipse and start developing our application. Th
 
 1. Click _File > New > Dynamic Web Project_;
 
-2. As _Project name_, use `AutoTrab`. Make sure _WildFly 8.0_ is selected as _Target runtime_, then click _Next_ twice;
+2. As _Project name_, use `AutoTrab`. Make sure _WildFly 8.x_ is selected as _Target runtime_, then click _Next_ twice;
 
 3. At the last step, check _Generate web.xml deployment descriptor_ and click Finish.
 
@@ -75,7 +75,7 @@ Since [nemo-utils](https://github.com/nemo-ufes/nemo-utils) is published in a Ma
 2. Fill in `br.ufes.inf.nemo` in the _Group Id_ field and `autotrab` in the _Artifact Id_ field, then click _Finish_.
 
 
-If your Maven installation and your Eclipse installation all agree on the Java version to use, everything should be error-free at this point. If you use Java 8 or if Maven thinks for some reason your project should use Java 1.4 or 5, then you might have to fix things. Under Eclipse's preferences, visit _Java > Installed JREs_ and make sure there is a Java 7 (or 8) JRE installed. Then at _Java > Installed JREs > Execution Environments_ make sure _JavaSE-1.7_ (or _1.8_) points to the Java 7 (or 8) JRE. Finally, if you open the `pom.xml` file that Maven created in your project and switch to the source code view at the _pom.xml_ tab, you should have the value `1.7` (or `1.8`) for both `<source>` and `<target>` under the `<configuration>` for the `maven-compiler-plugin` artifact. Oh, by the way, you should study [Maven](http://maven.apache.org) once you have the time. :)
+If your Maven installation and your Eclipse installation all agree on the Java version to use, everything should be error-free at this point. If Maven thinks for some reason your project should use a version of Java older than the one you'd like, then you might have to fix things. Under Eclipse's preferences, visit _Java > Installed JREs_ and make sure there is a Java 7 (or 8) JRE installed. Then at _Java > Installed JREs > Execution Environments_ make sure _JavaSE-1.7_ (or _1.8_) points to the Java 7 (or 8) JRE. Finally, if you open the `pom.xml` file that Maven created in your project and switch to the source code view at the _pom.xml_ tab, you should have the value `1.7` (or `1.8`) for both `<source>` and `<target>` under the `<configuration>` for the `maven-compiler-plugin` artifact. Oh, by the way, you should study [Maven](http://maven.apache.org) once you have the time. :)
 
 
 Now we set up [nemo-utils](https://github.com/nemo-ufes/nemo-utils) as a dependency:
@@ -100,13 +100,13 @@ Now we set up [nemo-utils](https://github.com/nemo-ufes/nemo-utils) as a depende
 	
 2. Switch to the _Dependencies_ tab and, at the _Dependencies_ section, click the _Add..._ button;
 
-3. At _Group Id_, fill in `br.ufes.inf.nemo`, at _Artifact Id_, fill in `nemo-utils-jee-wp`, at the _Version_ field, fill in `1.0`, then click OK;
+3. At _Group Id_, fill in `br.ufes.inf.nemo`, at _Artifact Id_, fill in `nemo-utils-jee-wp`, at the _Version_ field, fill in `1.1`, then click OK;
 
 4. Save the `pom.xml` file;
 
 5. Finally, right-click your project, and select _Maven > Update Project..._, clicking _OK_ at the window that shows up.
 
-At this point, your project should be error-free, and if you open _Java Resources > Libraries > Maven Dependencies_ you should see two JARs: `nemo-utils-jee-wp-1.0.jar` and `primefaces-4.0.jar`.
+At this point, your project should be error-free, and if you open _Java Resources > Libraries > Maven Dependencies_ you should see two JARs: `nemo-utils-jee-wp-1.1.jar` and `primefaces-5.1.jar`.
 
 
 

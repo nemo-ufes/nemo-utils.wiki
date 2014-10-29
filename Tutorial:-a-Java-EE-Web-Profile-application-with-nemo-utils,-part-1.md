@@ -8,12 +8,12 @@ The running example for this tutorial is _AutoTrab_, a system which helps profes
 
 The following tools and versions were used in this tutorial (newer versions of these tools might also work the same way):
 
-* Java SE Development Kit 7 ([download](http://www.oracle.com/technetwork/java/javase/downloads/java-se-jdk-7-download-432154.html));
+* Java SE Development Kit 8 ([download](http://www.oracle.com/technetwork/java/javase/downloads/));
 * Eclipse IDE for Java EE Developers, codename Luna (version 4.4) ([download](http://www.eclipse.org/downloads/));
 * WildFly 8.1, certified Java EE 7 ([download](http://wildfly.org/downloads/));
 * MySQL Community Server 5.6 ([download](http://dev.mysql.com/downloads/mysql/));
 * MySQL Workbench 6 ([download](http://dev.mysql.com/downloads/tools/workbench/));
-* MySQL Connector/J JDBC Driver v5.1.31 ([download](http://dev.mysql.com/downloads/connector/j/)).
+* MySQL Connector/J JDBC Driver v5.1.33 ([download](http://dev.mysql.com/downloads/connector/j/)).
 
 Installation instructions vary according to operating system (Linux, MacOS or Windows), therefore we have not included detailed, step-by-step instructions on how to install these tools. In general, for Eclipse and WildFly it's enough to unpack them somewhere in your hard drive. We'll refer to the folder where you unpacked these tools as `$ECLIPSE_HOME` and `$WILDFLY_HOME`, respectively. The JDK and the MySQL server and workbench can be installed using an install wizard downloaded from their website or through your system's package manager (e.g.: `apt-get` in [Ubuntu Linux](http://www.ubuntulinux.com) or any other [Debian](http://www.debian.org)-based distributions). Finally, the Connector/J driver will be used during WildFly's configuration.
 
@@ -34,7 +34,7 @@ With JBoss Tools installed, after Eclipse is restarted switch to the Java EE per
 At the end of the wizard, the WildFly server should be at the _Servers_ view. Right-clicking on it allows you to start, stop, restart the server. Try starting the server and if everything is OK you should see as the last message in the _Console_ view something like shown below. Then open http://localhost:8080/ and you should see WildFly's welcome page.
 
 ```
-WildFly 8.0.0.Final "WildFly" started in 5122ms - Started 183 of 232 services (80 services are lazy, passive or on-demand)
+WildFly 8.1.0.Final "Kenny" started in 6957ms - Started 190 of 239 services (81 services are lazy, passive or on-demand)
 ```
 
 A note about Java 8: if you have already updated your JRE/JDK to Java SE 8, and you're using WildFly 8.0, the server will not start correctly. In this case, either switch back to Java SE 7 or download and use WildFly 8.1, which should work properly with Java 8.
@@ -46,7 +46,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 
 1. In the folder `$WILDFLY_HOME/modules`, create the following directory structure: `com/mysql/main` (we are using `/` to separate sub-directories; Windows users should replace it with `\`);
 
-2. Unpack the MySQL Connector/J JDBC Driver you downloaded earlier and copy the file `mysql-connector-java-5.1.31-bin.jar` to the newly created folder `$WILDFLY_HOME/modules/com/mysql/main`. If you downloaded a different version of Connector/J, adjust the name accordingly;
+2. Unpack the MySQL Connector/J JDBC Driver you downloaded earlier and copy the file `mysql-connector-java-5.1.33-bin.jar` to the newly created folder `$WILDFLY_HOME/modules/com/mysql/main`. If you downloaded a different version of Connector/J, adjust the name accordingly;
 
 3. Still at `$WILDFLY_HOME/modules/com/mysql/main`, create a file named `module.xml` with the following contents (again if you downloaded a different version of Connector/J, adjust the name accordingly):
 	
@@ -54,7 +54,7 @@ WildFly comes with an [H2 Database](http://www.h2database.com) driver configured
 	<?xml version="1.0" encoding="UTF-8"?>
 	<module xmlns="urn:jboss:module:1.1" name="com.mysql">
 		<resources>
-			<resource-root path="mysql-connector-java-5.1.31-bin.jar"/>
+			<resource-root path="mysql-connector-java-5.1.33-bin.jar"/>
 		</resources>
 		<dependencies>
 			<module name="javax.api"/>
