@@ -1,13 +1,66 @@
-Work in progress...
+In this step we develop a simple CRUD (Create, Retrieve, Update and Delete) functionality in the _AutoTrab_ project using [nemo-utils](https://github.com/nemo-ufes/nemo-utils)'s mini CRUD framework.
 
 
-###### JSF and Facelets
+## JSF and Facelets
 
-Project properties > Project Facets > uncheck JavaServer Faces > Apply > check it > Further configuration available... > make sure URL Mapping Patterns = *.faces > OK > OK
+We begin by creating a starting page in JSF (JavaServer Pages), using a template in Facelets. To configure JSF in our project, right-click on it and open its properties. Then, open _Project Facets_, uncheck _JavaServer Faces_ and click _Apply_. Then, check _JavaServer Faces_ back again so the _Further configuration available..._ link shows up. Click on it to view the project's JSF configuration. Make sure that:
 
-Copy resources folder to WebContent with default template.
+* The _Type_ field is set to _Library Provided by Target Runtime_;
+* The _URL Mapping Patterns_ field lists `*.faces`, which configures JSF to deal with any URL that ends up in `.faces`.
 
-********** Edit the default template, replacing NemoUtils with AutoTrab.
+Click OK, then OK again to go back to the workspace. At this point, your `WebContent/WEB-INF/web.xml` file should look similar to this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd" id="WebApp_ID" version="3.1">
+  <display-name>AutoTrab</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+  <servlet>
+    <servlet-name>Faces Servlet</servlet-name>
+    <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Faces Servlet</servlet-name>
+    <url-pattern>*.faces</url-pattern>
+  </servlet-mapping>
+</web-app>
+```
+
+Whereas your `WebContent/WEB-INF/faces-config.xml` file should be similar to this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config
+    xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd"
+    version="2.2">
+
+</faces-config>
+```
+
+Now that JSF is configured, we add the template. From the [Templated](http://templated.co) website, we obtained a free CSS template called [emerald](http://templated.co/emerald2) and adapted it to be applied through Facelets. The result is zipped in the file [tutorial-part03-resources.zip](https://raw.github.com/wiki/nemo-ufes/nemo-utils/files/tutorial-part03-resources.zip). Download and unpack this file, then copy the `resources` folder into the `WebContent` folder of your project.
+
+Here's the general structure of this folder:
+
+* `scripts`: client-side scripts (i.e., JavaScript);
+* `templates`: Facelets templates that can be applied to your WebApp (you can add more than one if you'd like to give users the option of switching, for example);
+* `templates/default/icons`: icons of the default template, used with JSF buttons, menus and such;
+* `templates/default/images`: images of the default template; 
+* `templates/default/stylesheets`: CSS style sheets of the default template;
+* `templates/default/decorator.xhtml`: the main template file, with the decoration applied to all pages;
+* `templates/default/form*.xhtml`: form and form field decorations, mini-templates done in Facelets to reuse code that is useful in HTML forms (e.g., validation).
+
+Of course, many of these files should be customized to each specific application. We will do just the minimal amount of customization by opening the file `templates/default/decorator.xhtml` and replacing occurrences of `NemoUtils` with `AutoTrab` so our layout shows the proper name of the application.
+
+Next, we 
+
+
+
+
 
 Right-click Java Resources > src, New > Package, Name = br.ufes.inf.nemo.autotrab
 
@@ -63,133 +116,4 @@ Right-click WebContent > New > File > File name = index.xhtml > Contents:
 ********** Open messages.properties, add title.home there.
 
 
-
-
-
-###### JPA
-
-Project properties > Project Facets > check JPA > OK
-
-Open [JPA Content] > persistence.xml, add to the <persistence-unit name="AutoTrab">:
-
-		<provider>org.hibernate.ejb.HibernatePersistence</provider>
-		<jta-data-source>java:/jboss/datasources/AutoTrab</jta-data-source>
-		<class>br.ufes.inf.nemo.util.ejb3.persistence.PersistentObjectSupport</class>
-		<properties>
-			<!-- Properties for Hibernate -->
-			<property name="hibernate.hbm2ddl.auto" value="update" />
-			<property name="hibernate.show_sql" value="true" />
-			<property name="hibernate.format_sql" value="true" />
-		</properties>
-
-
-Right-click src > New > Class. Package = br.ufes.inf.nemo.autotrab.domain, Name = Semester, Superclass = br.ufes.inf.nemo.util.ejb3.persistence.PersistentObjectSupport (write POS, hit Ctrl+Space and search for it in the list) > Finish
-
-Add @Entity to the class and the following attributes:
-
-	private Integer year;
-	
-	private Integer number;
-	
-	@Temporal(TemporalType.DATE)
-	private Date startDate;
-	
-	@Temporal(TemporalType.DATE)
-	private Date endDate;
-
-Right-click blank space > Source > Generate getters and setters > Select All > OK.
-
-We have to implement Comparable<Semester> to use it in the Crud:
-
-	@Override
-	public int compareTo(Semester o) {
-		if (year == null) return 1;
-		if (o.year == null)	return -1;
-		int cmp = year.compareTo(o.year);
-		if (cmp != 0)	return cmp;
-		
-		if (number == null) return 1;
-		if (o.number == null) return -1;
-		cmp = number.compareTo(o.number);
-		if (cmp != 0) return cmp;
-
-		return uuid.compareTo(o.uuid);
-	}
-
-Start the server. Afterwards, check MySQL again. The Semester table should be there.
-
-
-
-
-
-
-###### A Crud
-
-First, the static metamodel. Right-click Java Resources > src > br.ufes.inf.nemo.autotrab.domain > New > Class. Name = Semester_, Superclass = br.ufes.inf.nemo.util.ejb3.persistence.PersistentObjectSupport_ (again: write POS, ctrl+space, etc...)
-
-Add @StaticMetamodel(Semester.class) to the class and the following attributes:
-
-	public static volatile SingularAttribute<Semester, Integer> year;
-	public static volatile SingularAttribute<Semester, Integer> number;
-	public static volatile SingularAttribute<Semester, Date> startDate;
-	public static volatile SingularAttribute<Semester, Date> endDate;
-
-
-
-Second, the DAO. Right-click Java Resources > src > br.ufes.inf.nemo.autotrab.domain > New > Interface. Change Package to br.ufes.inf.nemo.autotrab.persistence, Name = SemesterDAO. In Extended interfaces, click Add... and add br.ufes.inf.nemo.util.ejb3.persistence.BaseDAO<br.ufes.inf.nemo.autotrab.domain.Semester> (again: ctrl+space is your friend). Mark the interface as a @Local EJB.
-
-Then, Right-click Java Resources > src > br.ufes.inf.nemo.autotrab.persistence > New > Class. Name = SemesterJPADAO, Superclass = br.ufes.inf.nemo.util.ejb3.persistence.BaseJPADAO<br.ufes.inf.nemo.autotrab.domain.Semester>. In Extended interfaces, click Add... and add br.ufes.inf.nemo.autotrab.persistence.SemesterDAO. Mark the class as @Stateless, add the annotated attribute @PersistenceContext private EntityManager entityManager;, have getDomainClass() return Semester.class and getEntityManager() return entityManager. Your basic DAO (no queries) is done.
-
-
-Third, the service. Right-click Java Resources > src > br.ufes.inf.nemo.autotrab.domain > New > Interface. Change Package to br.ufes.inf.nemo.autotrab.application, Name = ManageSemestersService. In Extended interfaces, click Add... and add br.ufes.inf.nemo.util.ejb3.application.CrudService<br.ufes.inf.nemo.autotrab.domain.Semester>. Mark the interface as a @Local EJB.
-
-Then, Right-click Java Resources > src > br.ufes.inf.nemo.autotrab.application > New > Class. Name = ManageSemestersServiceBean, Superclass = br.ufes.inf.nemo.util.ejb3.application.CrudServiceBean<br.ufes.inf.nemo.autotrab.domain.Semester>. In Extended interfaces, click Add... and add br.ufes.inf.nemo.autotrab.application.ManageSemestersService. Mark the class as @Stateless, add the annotated attribute @EJB private SemesterDAO semesterDAO;, have getDAO() return semesterDAO and createNewEntity() return new Semester().  Your basic service class (no validation) is done.
-
-
-Fourth, the controller. Right-click Java Resources > src > br.ufes.inf.nemo.autotrab.domain > New > Class. Change Package to br.ufes.inf.nemo.autotrab.controller, Name = ManageSemestersController, Superclass = br.ufes.inf.nemo.util.ejb3.controller.CrudController<br.ufes.inf.nemo.autotrab.domain.Semester>. Annotate the class with @Named @SessionScoped. Add the annotated attribute @EJB private ManageSemestersService manageSemestersService;, have createNewEntity() return new Semester(), getCrudService() return manageSemestersService and initFilters() have the following code:
-
-addFilter(new SimpleFilter("manageSemesters.filter.byYear", "year", getI18nMessage("msgs", "manageSemesters.text.filter.byYear")));
-
-Also, add a controller to the class, with the following code:
-
-	public ManageSemestersController() {
-		viewPath = "/manageSemesters/";
-		bundleName = "msgs";
-	}
-
-Then open Java Resources > src > br.ufes.inf.nemo.autotrab > messages.properties and add:
-
-manageSemesters.text.filter.byYear = by year
-
-
-Finally, the web pages. Right-click WebContent > New > Folder. Folder name = manageSemesters. Copy list.xhtml and form.xhtml to it. Using Eclipse's Edit > Find/Replace... feature and checking the options Case sensitive and Wrap search, perform the following replacements:
-
-${Entities} -> Semesters
-${attribute} -> year
-
-In list.xhtml, locate the <p:column /> tag for the year attribute. Copy and paste it to create columns for number and startDate. For the startDate, use the following:
-
-<h:outputFormat value="#{entity.startDate}">
-	<f:convertDateTime type="both" pattern="#{msgs['format.datetime.java']}" />
-</h:outputFormat>
-
-
-In form.xhtml, locate <h:panelGroup id="yearField" /> and replicate it for number, startDate and endDate. If you prefer, copy from the original form.xhtml to Find/Replace ${attribute} with the field name (don't forget ${Entities}!). For startDate and endDate, 
-	change p:inputText to p:inputMask, 
-	add attribute mask="#{msgs['format.date.primefaces']}", 
-	add <f:convertDateTime type="date" pattern="#{msgs['format.date.java']}" /> to its contents
-	and <h:outputText value=" (#{msgs['format.date.label']})" /> right next to it
-	
-	
-Open Java Resources > src > br.ufes.inf.nemo.autotrab > messages.properties and add the keys from crud-msgs.txt. Like before, find/replace:
-
-${Entities} -> Semesters
-${attribute} -> year
-${Attribute} -> Year
-${entities} -> semesters
-${entity} -> semester
-
-Then replicate the year keys to number, startDate and endDate.
-	
-
-Open http://localhost:8080/AutoTrab/manageSemesters/list.faces and test it.
+Next: [[implement a basic CRUD feature|Tutorial: a Java EE Web Profile application with nemo utils, part 4]]
