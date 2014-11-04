@@ -6,7 +6,7 @@ In this step we apply a template to our Web Application (WebApp) using a few res
 We begin by configuring JSF in our project: right-click on it and open its properties. Then, open _Project Facets_, uncheck _JavaServer Faces_ and click _Apply_ (yes, it seems strange to do this, but keep reading). Then, check _JavaServer Faces_ back again so the _Further configuration available..._ link shows up. Click on it to view the project's JSF configuration. Make sure that:
 
 * The _Type_ field is set to _Library Provided by Target Runtime_;
-* The _URL Mapping Patterns_ field lists `*.faces`, which configures JSF to deal with any URL that ends up in `.faces`.
+* The _URL Mapping Patterns_ field lists `*.faces`, which configures JSF to deal with any URL that ends in `.faces`.
 
 Click OK, then OK again to go back to the workspace. At this point, your `WebContent/WEB-INF/web.xml` file should look similar to this:
 
@@ -47,7 +47,7 @@ Whereas your `WebContent/WEB-INF/faces-config.xml` file should be similar to thi
 
 Now that JSF is configured, we add the template. From the [Templated](http://templated.co) website, we obtained a free CSS template called [emerald](http://templated.co/emerald2) and adapted it to be applied through Facelets. The result is zipped in the file [tutorial-part03-resources.zip](https://raw.github.com/wiki/nemo-ufes/nemo-utils/files/tutorial-part03-resources.zip). Download and unpack this file, then copy the `resources` folder into the `WebContent` folder of your project.
 
-Here's the general structure of this folder:
+Here's the general structure of the `resources` folder:
 
 * `scripts`: client-side scripts (i.e., JavaScript);
 * `templates`: Facelets templates that can be applied to your WebApp (you can add more than one if you'd like to give users the option of switching, for example);
@@ -66,7 +66,7 @@ Also, while you have the `decorator.xhtml` file open in Eclipse, look for the `<
 
 Next, we create a couple of resource bundles with externalized strings that allows us to, later on, internationalize our application by providing copies of them in other languages. First, expand the `Java Resources` item of your project and right-click `src`. Choose _New_ > _Package_ and create a package called `br.ufes.inf.nemo.autotrab`.
 
-Then, right-click the package and select _New_ > _Other..._ and choose _File_ from the _General_ folder. Click _Next_ and call it `messages.properties`. Then, add the following contents to the file:
+Then, right-click the package you just created, select _New_ > _Other..._ and choose _File_ from the _General_ folder. Click _Next_ and call it `messages.properties`. Then, add the following contents to the file:
 
 ```
 ##
@@ -228,7 +228,7 @@ Last, but not least, we need to configure JSF to make this bundle available for 
 </application>
 ```
 
-The above changes will tell JSF to use our `faces.properties` file as the default JSF messages; make the contents of the `messages.properties` file available under the `#{msgs['key']}` EL name; and set US English as the default locale for the application. You can change that configuration (and provide the appropiate bundles) if you'd like your system to be provided in other language by default.
+The above changes will tell JSF to use our `faces.properties` file as the default JSF messages; plus, make the contents of the `messages.properties` file available under the `#{msgs['key']}` EL name; and, finally, set U.S. English as the default locale for the application. You can change that configuration (and provide the appropiate bundles) if you'd like your system to be provided in other language by default.
 
 
 ## Create the JSF page and test it
@@ -265,14 +265,14 @@ This will tell the browser to immediately (0 milliseconds) request the URL [http
 
 The file is a Facelets composition that points to the `decorator.xhtml` file we created at the beginning of this step. It defines contents for the two sections of the web page: `title` and `body`, which match the insertion points defined in the Facelets decorator file, as previously mentioned.
 
-Both sections refer to the EL name `#{msgs['title.home']}` which, as explained earlier, refers to the key `title.home` in the `messages.properties` message bundle. Open this bundle and add the key (and its contents) at the end of the file:
+Both sections refer to the EL name `#{msgs['title.home']}` which, as explained earlier, refers to the key `title.home` in the `messages.properties` message bundle. Open this bundle and add the key (and its value) at the end of the file:
 
 ```
 # Global messages for AutoTrab
 title.home = AutoTrab
 ```
 
-That's it. Save everything, redeploy the application and open it in your browser. The result should be something like the image below:
+That's it. Save everything, redeploy the application and open [http://localhost:8080/AutoTrab/](http://localhost:8080/AutoTrab/) in your browser. The result should be something like the image below:
 
 ![Starting page of the AutoTrab application as a result of step 3 of the tutorial.](https://raw.github.com/wiki/nemo-ufes/nemo-utils/images/tutorial-autotrab-shot-01.png)
 
