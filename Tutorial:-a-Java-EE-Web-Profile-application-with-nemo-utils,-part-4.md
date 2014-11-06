@@ -1,14 +1,28 @@
 In this step we develop a simple CRUD (Create, Retrieve, Update and Delete) functionality in the _AutoTrab_ project using [nemo-utils](https://github.com/nemo-ufes/nemo-utils)'s mini CRUD framework.
 
 
-_Work in progress_
+## The WebApp architecture
+
+[nemo-utils](https://github.com/nemo-ufes/nemo-utils)'s mini CRUD framework is built for use in WebApps that follow a three-tier architecture as shown in the figure below.
+
+![Proposed architecture for the AutoTrab web application.](https://raw.github.com/wiki/nemo-ufes/nemo-utils/images/tutorial-webapp-architecture.png)
+
+At the **Presentation Tier**, the **View** is composed of Web pages and related resources. In the previous step, we used Facelets to apply a template to our starting page (and will continue to do so with other pages). In this package we will also use [Primefaces](http://www.primefaces.org), a JSF framework that offers a [large set of components](http://www.primefaces.org/showcase/index.xhtml) to assemble web forms and such.
+
+The **Control** package contains JSF Managed Beans, which are classes responsible for establishing the communication between "the Java world" and "the Web world": JSF Web pages at the **View** refer to attributes and methods of JSF Beans at the **Control** using an Expression Language (EL), allowing the users to send and obtain data from the WebApp using a Web interface.
+
+At the **Business Tier**, the **Application** and **Domain** packages implement the business rules independently of the presentation and persistence technologies. In **Domain** we have the Entity (persistent) classes that represent elements of the domain of the problem (in this case, students, classes, assignments, etc.), whereas in **Application** there are Session EJBs which implement the Use Cases of the system.
+
+Finally, the **Data Access Tier** is composed of a single package, **Persistence**, which is where the [Data Access Objects](http://en.wikipedia.org/wiki/Data_access_object) are. The DAOs are responsible for storing, retrieving and deleting data from the domain entities in the data storage (in our case, the MySQL database) and uses JPA to do it through [Object/Relational Mapping](http://en.wikipedia.org/wiki/Object-relational_mapping).
+
+The dependencies between the three tiers -- **Control** depends on **Application** to execute the system's use cases upon user request and, in its turn, **Application** depends on **Persistence** to store data in the database -- are satisfied by CDI, which, along with JSF, EJBs and JPA, is part of Java EE.
+
+In this step of the tutorial, we will implement a simple CRUD functionality going through each of the packages of the above architecture. But first, as usual, some configuration.
 
 
-## JPA
+## Configure JPA
 
-Project properties > _Project Facets_ > check _JPA_ > _OK_
-
-Open _[JPA Content]_ > `persistence.xml`, add to the `<persistence-unit name="AutoTrab">`:
+We begin by configuring JPA in our project: right-click on it and open its properties. Then, open _Project Facets_, check _JPA_ and click OK. A new element called `JPA Content` should appear under your project. Expand it, open `JPA Content/persistence.xml` and switch to the _Source_ tab of the editor. You should see the element `<persistence-unit name="AutoTrab">`. Add the following configuration inside it:
 
 ```
 <provider>org.hibernate.ejb.HibernatePersistence</provider>
@@ -21,6 +35,25 @@ Open _[JPA Content]_ > `persistence.xml`, add to the `<persistence-unit name="Au
 	<property name="hibernate.format_sql" value="true" />
 </properties>
 ```
+
+This file is telling JPA the following:
+
+* Use [Hibernate](http://hibernate.org) as JPA implementation -- which we don't need to worry about, because it's provided by WildFly. When using different application servers (or different JPA implementation) you need to make sure it's provided or add it yourself;
+* Store and retrieve data from the database we created in [[step 2|Tutorial: a Java EE Web Profile application with nemo utils, part 2]] of this tutorial, which was given the name `jboss/datasources/AutoTrab`;
+* Consider as persistent the class `PersistentObjectSupport` and all of its subclasses. This class belongs to [nemo-utils](https://github.com/nemo-ufes/nemo-utils) and is used as superclass of all domain classes in our application, so all of them are considered persistent;
+* Configure Hibernate to (a) automatically generate the database schema based on the persistent entity classes; (b) show the SQL commands it sends to the database; and (c) format these commands as they are shown for easier reading.
+
+With JPA properly configured, we start implementing our feature with the domain class.
+
+
+## The domain
+
+
+---------------------------------------
+
+**Work in progress**
+
+---------------------------------------
 
 Right-click `src` > _New_ > _Class_. _Package_ = `br.ufes.inf.nemo.autotrab.domain`, _Name_ = `Semester`, _Superclass_ = `br.ufes.inf.nemo.util.ejb3.persistence.PersistentObjectSupport` (write `POS`, hit Ctrl+Space and search for it in the list) > _Finish_
 
