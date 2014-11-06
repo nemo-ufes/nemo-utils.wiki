@@ -200,7 +200,7 @@ public ManageSemestersController() {
 }
 ```
 
-This creates a basic CRUD controller, but we'd like to add something more this time: a simple filter. Add the code below to the `initFilters()` method:
+The code inside the constructor specify where the mini CRUD framework should look for Web pages (the _view path_) and where it should look for externalized strings (the _bundle name_). This creates a basic CRUD controller, but we'd like to add something more this time: a simple filter. Add the code below to the `initFilters()` method:
 
 ```
 addFilter(new SimpleFilter("manageSemesters.filter.byYear", "year", getI18nMessage("msgs", "manageSemesters.text.filter.byYear")));
@@ -429,10 +429,22 @@ And the following contents to the `form.xhtml` file:
 </ui:composition>
 ```
 
- Copy `list.xhtml` and `form.xhtml` to it. Using Eclipse's _Edit_ > _Find/Replace..._ feature and checking the options _Case sensitive_ and _Wrap search_, perform the following replacements:
+In the above files, some variables in EL expressions have been used to represent the domain-specific aspects of the CRUD. For example:
 
-* `${Entities}` -> `Semesters`
-* `${attribute}` -> `year`
+* `#{msgs['manage${Entities}.title']}`: title of the CRUD page;
+* `#{msgs['manage${Entities}}`: the controller class;
+* `#{entity.${attribute}}`: one of the attributes of the managed entity.
+
+Given that our controller is called `ManageSemestersController` and that one of its attributes is `year`, to start customizing these generic templates to our "Manage Semesters" CRUD pages you should use Eclipse's _Edit_ > _Find/Replace..._ feature, check the options _Case sensitive_ and _Wrap search_ and perform the following replacements:
+
+* `${Entities}` -> `Semesters`;
+* `${attribute}` -> `year`.
+
+----------------------
+
+**Work in Progres**
+
+----------------------
 
 In `list.xhtml`, locate the `<p:column />` tag for the `year` attribute. Copy and paste it to create columns for `number` and `startDate`. For the `startDate`, use the following:
 

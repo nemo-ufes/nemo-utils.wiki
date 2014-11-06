@@ -126,4 +126,4 @@ To make sure everything is in order before we actually start developing the appl
 
 6. Start the WildFly server and open [http://localhost:8080/AutoTrab/](http://localhost:8080/AutoTrab/) -- your `index.html` page should be shown.
 
-Next: [[implement a basic CRUD feature|Tutorial: a Java EE Web Profile application with nemo utils, part 3]]
+Next: [[prepare the layout and create the home page|Tutorial: a Java EE Web Profile application with nemo utils, part 3]]
