@@ -435,46 +435,78 @@ In the above files, some variables in EL expressions have been used to represent
 * `#{msgs['manage${Entities}}`: the controller class;
 * `#{entity.${attribute}}`: one of the attributes of the managed entity.
 
-Given that our controller is called `ManageSemestersController` and that one of its attributes is `year`, to start customizing these generic templates to our "Manage Semesters" CRUD pages you should use Eclipse's _Edit_ > _Find/Replace..._ feature, check the options _Case sensitive_ and _Wrap search_ and perform the following replacements:
+The ${} notation is **not** part of EL, though. It's just a way to make it easier for us to replace them with their proper names. Given that our controller is called `ManageSemestersController` and that one of its attributes is `year`, to start customizing these generic templates to our "Manage Semesters" CRUD pages you should use Eclipse's _Edit_ > _Find/Replace..._ feature, check the options _Case sensitive_ and _Wrap search_ and perform the following replacements:
 
 * `${Entities}` -> `Semesters`;
 * `${attribute}` -> `year`.
 
-----------------------
-
-**Work in Progres**
-
-----------------------
-
-In `list.xhtml`, locate the `<p:column />` tag for the `year` attribute. Copy and paste it to create columns for `number` and `startDate`. For the `startDate`, use the following:
+Make sure you replaced all of them. Next, open the `list.xhtml` file and locate the `<p:column />` tag for the `year` attribute. Copy and paste it to create columns for `number` and `startDate`, so our list of existing semesters is a bit more informative. For the `startDate`, use the following:
 
 ```
 <h:outputFormat value="#{entity.startDate}">
-	<f:convertDateTime type="both" pattern="#{msgs['format.datetime.java']}" />
+	<f:convertDateTime type="both" pattern="#{msgs['format.date.java']}" />
 </h:outputFormat>
 ```
 
+The `form.xhtml` file, as a result of our Search & Replace, has only one form field, pointing to the `year` attribute. Locate `<h:panelGroup id="yearField">` and replicate it for `number`, `startDate` and `endDate`. If you prefer, copy from the original `form.xhtml` to _Find/Replace_ `${attribute}` with the field name (don't forget `${Entities}`!). Also, adjust the `size` attribute for the text fields, as it may be too big for the information they contain.
 
-In `form.xhtml`, locate `<h:panelGroup id="yearField" />` and replicate it for `number`, `startDate` and `endDate`. If you prefer, copy from the original `form.xhtml` to _Find/Replace_ `${attribute}` with the field name (don't forget `${Entities}`!). For `startDate` and `endDate`, 
+ Then, for `startDate` and `endDate`, perform the following: 
 
-* change `p:inputText` to `p:inputMask`, 
-* add attribute `mask="#{msgs['format.date.primefaces']}"`, 
-* add `<f:convertDateTime type="date" pattern="#{msgs['format.date.java']}" />` to its contents
-* and `<h:outputText value=" (#{msgs['format.date.label']})" />` right next to it
+* change `p:inputText` to `p:inputMask`;
+* add attribute `mask="#{msgs['format.date.primefaces']}"`;
+* add `<f:convertDateTime type="date" pattern="#{msgs['format.date.java']}" />` to its contents;
+* and `<h:outputText value=" (#{msgs['format.date.label']})" />` right next to it.
+
+This will show a text field with input masks from the PrimeFaces component library, preventing the users from typing things that are not dates in the fields. The `format.date.*` messages have already been included in the `messages.properties` file created in [[part 3|Tutorial: a Java EE Web Profile application with nemo utils, part 3]] of the tutorial. We now need to add the rest of the messages, pertaining to the CRUD of semesters. 
 	
-	
-Open `Java Resources/src/br.ufes.inf.nemo.autotrab/messages.properties` and add the keys from `crud-msgs.txt`. Like before, find/replace:
+Open `Java Resources/src/br.ufes.inf.nemo.autotrab/messages.properties` and add the following keys to it:
 
-* `${Entities}` -> `Semesters`
-* `${attribute}` -> `year`
-* `${Attribute}` -> `Year`
-* `${entities}` -> `semesters`
-* `${entity}` -> `semester`
+```
+manage${Entities}.form.${attribute} = ${Attribute}
+manage${Entities}.form.${attribute}.tooltip = Tooltip for ${attribute}
+manage${Entities}.title = Manage ${entities}
+manage${Entities}.title.create = Create new ${entity}
+manage${Entities}.title.update = Modify ${entity}
+manage${Entities}.title.retrieve = View ${entity} details
+manage${Entities}.text.noEntitiesFiltered = No ${entities} match the selected filter
+manage${Entities}.text.noEntities = No ${entities} created yet
+```
 
-Then replicate the `year` keys to `number`, `startDate` and `endDate`.
-	
+Then, as before, use Eclipse's _Edit_ > _Find/Replace..._ feature with the options _Case sensitive_ and _Wrap search_ to perform the following replacements:
 
-Open http://localhost:8080/AutoTrab/manageSemesters/list.faces and test it. Create a link to it.
+* `${Entities}` -> `Semesters`;
+* `${entities}` -> `semesters`;
+* `${entity}` -> `semester`;
+* `${Attribute}` -> `Year`;
+* `${attribute}` -> `year`.
 
-Next steps are a work in progress...
+Finally, and again, replicate the `year` keys to `number`, `startDate` and `endDate`, changing the text value accordingly. The tooltip (message shown when the user hovers the mouse cursor over the field) is currently `Tooltip for year`. You might want to change it to something more appropriate. Alternatively, remove the tooltip from the `form.xhtml` fields.
+
+
+## Try it out!
+
+Deploy the application and open http://localhost:8080/AutoTrab/manageSemesters/list.faces to try it out. You can add a link to it at the `WebContent/index.xhtml` home page:
+
+```xml
+<p>Try the <h:link outcome="manageSemesters/list" value="Manage Semesters" /> feature.</p>
+```
+
+The CRUD feature should look like the figures below:
+
+![Listing of existing semesters, as a result of step 3 of the tutorial.](https://raw.github.com/wiki/nemo-ufes/nemo-utils/images/tutorial-autotrab-shot-02.png)
+
+![Form to view, add and edit semesters, as a result of step 3 of the tutorial.](https://raw.github.com/wiki/nemo-ufes/nemo-utils/images/tutorial-autotrab-shot-03.png)
+
+**One last thing!** Depending on your locale configuration, the dates you fill in the _Manage Semesters_ form might be registered to the day before (e.g., you type in `01/04/2014` and it stores `2014-03-31` in the database). This is due to the fact that date-only values are sent with time `00:00:00` and if you're in a `-X` timezone (e.g., Brazil is `-3`), JSF applied the time zone and changes the date to the day before, then sends it to the database. To prevent it from doing this, all we need is to add a _context parameter_  to the `WebContent/WEB-INF/web.xml` file:
+
+```
+<context-param>
+	<param-name>javax.faces.DATETIMECONVERTER_DEFAULT_TIMEZONE_IS_SYSTEM_TIMEZONE</param-name>
+	<param-value>true</param-value>
+</context-param>
+```
+
+This is as far as the tutorial goes currently, but there's more to [nemo-utils](https://github.com/nemo-ufes/nemo-utils). Hopefully in the future more steps of the tutorial are written, showing advanced CRUD filters, CRUD validation, the object converter, etc. The source code of the _AutoTrab_ project up to this step of the tutorial can be found here, in the [nemo-utils repository](https://github.com/nemo-ufes/nemo-utils/tree/master/tutorial/autotrab-part04).
+
+
 
