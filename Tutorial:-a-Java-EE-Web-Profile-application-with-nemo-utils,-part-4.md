@@ -485,7 +485,7 @@ Finally, and again, replicate the `year` keys to `number`, `startDate` and `endD
 
 ## Try it out!
 
-Deploy the application and open http://localhost:8080/AutoTrab/manageSemesters/list.faces to try it out. You can add a link to it at the `WebContent/index.xhtml` home page:
+Deploy the application and open [http://localhost:8080/AutoTrab/manageSemesters/list.faces](http://localhost:8080/AutoTrab/manageSemesters/list.faces) to try it out. You can add a link to it at the `WebContent/index.xhtml` home page:
 
 ```xml
 <p>Try the <h:link outcome="manageSemesters/list" value="Manage Semesters" /> feature.</p>

@@ -43,6 +43,8 @@ To create a JTA datasource for _AutoTrab_ in WildFly, open the file `$WILDFLY_HO
 </datasource>
 ```
 
+> March 27, 2016 update: newer versions of MySQL require that SSL is explicitly turned off for this set-up to work. If you're experiencing SSL troubles, try this connection URL instead: `jdbc:mysql://localhost:3306/autotrab?useSSL=false`. Thanks, [Claudenir](https://github.com/claudenirmf), for this information!
+
 It's a good idea, at this point, to test if the MySQL driver and the data source were properly configured in WildFly. To do this, start the server from within Eclipse's _Servers_ view and verify that the console outputs no errors or exceptions. Instead, you should see messages similar to these (`...` indicates other messages in between):
 
 ```
